@@ -1,17 +1,33 @@
 <!DOCTYPE html>
 <html lang="{{ site.Language.LanguageCode }}" dir="{{ or site.Language.LanguageDirection `ltr` }}">
+
 <head>
   {{ partial "head.html" . }}
 </head>
+
 <body>
   <header>
-    {{ partial "header.html" . }}
+    {{ partial "navbar.html" . }}
   </header>
-  <main>
-    {{ block "main" . }}{{ end }}
+
+
+
+  <main class="padding-edge responsive-rotate">
+
+    {{ $segments := split .RelPermalink "/" }}
+    {{ if eq (index $segments 2) "docs" }}
+    {{ partial "docs_sidebar.html" . }}
+    {{ end }}
+
+    <div class="column">
+      {{ block "main" . }}{{ end }}
+    </div>
+
+
   </main>
   <footer>
     {{ partial "footer.html" . }}
   </footer>
 </body>
+
 </html>

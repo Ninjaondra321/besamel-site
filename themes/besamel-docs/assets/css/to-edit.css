@@ -1,0 +1,334 @@
+:root {
+    /* --primary: #9B5094;
+    --secondary: #4B9CE2;
+
+    --text-dark: #242424;
+    --text-light: #F5F5F5;
+
+    --background: #ecbdea;
+
+    --error: #96271D;
+    --warning: #E3A145;
+    --success: #327738;
+    --info: #3B2FBC;
+
+
+
+    /* === It's recomended to keep those values default === */
+    --optimal-width: clamp(0px, 94vw, 2000px);
+    --padding-from-edge: calc(50vw - (var(--optimal-width) / 2));
+
+    --font-multiplier: 1.04;
+    --font-responsivness: 5vw;
+
+    --navbar-height: 60px;
+
+    --text-color: #242424;
+
+    --primary-color: #9B5094;
+    --secondary-color: #4B9CE2;
+    --warning-color: #E3A145;
+    --danger-color: #96271D;
+    --success-color: #327738;
+    --info-color: #3B2FBC;
+    --darkened: #8a3f7e;
+
+}
+
+
+:root,
+.default {
+    --color: #666666;
+    --darkened: #555555;
+    --lightened: #777777;
+    --text-color: #F5F5F5;
+}
+
+
+.primary {
+    --color: #9B5094;
+    --darkened: #8a3f7e;
+    --lightened: #b77ab0;
+    --text-color: #F5F5F5;
+}
+
+.secondary {
+    --color: #4B9CE2;
+    --darkened: #3f7cb0;
+    --lightened: #7ab0e2;
+    --text-color: #F5F5F5;
+}
+
+.warning {
+    --color: #E3A145;
+    --darkened: #c98f3d;
+    --lightened: #e8b66a;
+    --text-color: #242424;
+}
+
+.danger {
+    --color: #96271D;
+    --darkened: #7f2218;
+    --lightened: #b35a4c;
+    --text-color: #e8eefc;
+}
+
+.success {
+    --color: #327738;
+    --darkened: #2a6230;
+    --lightened: #4b8c4d;
+    --text-color: #e8eefc;
+}
+
+.info {
+    --color: #3B2FBC;
+    --darkened: #3229a6;
+    --lightened: #5b4ed0;
+    --text-color: #e8eefc;
+}
+
+
+
+/* =========== TYPOGRAPHY =========== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 120%;
+}
+
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.txt-heading {
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+a {
+    color: var(--primary-color);
+}
+
+mark {
+    background-color: var(--color);
+    color: var(--text-color);
+}
+
+.txt-colored {
+    color: var(--color);
+}
+
+.subtle-heading {
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--color);
+    opacity: 0.8;
+}
+
+
+
+/* =========== LAYOUT =========== */
+
+
+.navbar nav {
+    background-color: var(--primary-color);
+    /* ! DO NOT SET TO A CONSTANT - more is attatched */
+    height: var(--navbar-height);
+}
+
+.navbar .banner {
+    background-color: var(--color);
+    color: var(--text-color);
+}
+
+footer {
+    margin-top: 150px;
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    padding: 16px;
+    padding-top: 42px;
+    /* text-align: center; */
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+footer>* {
+    flex: 1;
+}
+
+
+/* =========== COMPONENTS =========== */
+/* =========== Accordions =========== */
+
+.accordion {
+    background-color: var(--color);
+    color: var(--text-color);
+    border: 2px solid var(--darkened);
+    border-radius: 8px;
+    padding: 0;
+    margin-bottom: 16px;
+}
+
+.accordion summary {
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 0;
+    padding: 16px;
+    border-radius: 8px;
+    background-color: var(--darkened);
+}
+
+.accordion .accordion-content {
+    padding: 16px;
+    background-color: var(--color);
+    color: var(--text-color);
+}
+
+.accordion.bottom {
+    display: flex;
+    flex-direction: column-reverse;
+
+}
+
+
+/* =========== Alerts    =========== */
+
+.alert {
+    background-color: var(--color);
+    color: var(--text-color);
+    border: 4px solid var(--darkened);
+}
+
+/* =========== Buttons    =========== */
+.button,
+button {
+    background-color: var(--color);
+    color: var(--text-light);
+    border-radius: 6px;
+    padding: 8px 16px;
+    border: none;
+}
+
+.button:hover,
+button:hover {
+    background-color: var(--darkened)
+}
+
+select:focus,
+select:focus-visible,
+button:focus,
+button:focus-visible {
+    outline: 1.3px solid var(--color);
+}
+
+
+.button.outline,
+button.outline {
+    background-color: transparent;
+    border: 2px solid var(--color);
+    color: var(--color);
+}
+
+.button.outline:hover,
+button.outline:hover {
+    background-color: var(--color);
+    color: var(--text-color);
+}
+
+.button.ghost,
+button.ghost {
+    background-color: transparent;
+    color: var(--color);
+    border: none;
+}
+
+.button.ghost:hover,
+button.ghost:hover {
+    background-color: var(--lightened);
+    color: var(--text-color);
+}
+
+button.large,
+.button.large {
+    padding: 12px 24px;
+    font-size: 120%;
+}
+
+/* =========== Badges =========== */
+
+.badge {
+    background-color: var(--color);
+    color: var(--text-color);
+    border-radius: 12px;
+    padding: 4px 8px;
+    display: inline-block;
+    margin: 4px 0;
+}
+
+/* =========== Cards =========== */
+
+.card,
+.tile {
+    background-color: var(--color);
+    color: var(--text-color);
+    border: 2px solid var(--darkened);
+    border-radius: 8px;
+    transition: transform 0.2s ease-in-out;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+/* ========= DIALOGS ========== */
+dialog {
+    background-color: var(--color);
+    color: var(--text-color);
+    border: 2px solid var(--darkened);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+dialog {
+    animation: fadeUp 0.3s ease-out;
+}
+
+/* TODO: Move animation to not-to-edit fils and add more */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== Inputs ========== */
+input,
+textarea,
+select {
+    padding: 8px;
+    border: 2px solid var(--lightened);
+    border-radius: 4px;
+}
+
+
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+
+
+
+/* Bazmeky--- */
+
+.color-sample {
+    background-color: var(--color);
+    padding: 4px 10px;
+    color: var(--text-color);
+}

@@ -1,0 +1,22 @@
+<aside style="margin-right: 32px;">
+    {{ $segments := split .RelPermalink "/" }}
+    {{ $docsUrl := print (index $segments 1) "/docs" }}
+    {{ $docs := site.GetPage $docsUrl }}
+
+    {{ range $section := $docs.Sections }}
+    <section>
+        <a href="{{ $section.RelPermalink }}" class="section-title">
+
+            <h3>{{ $section.Title }}</h3>
+        </a>
+        <ul>
+            {{ range $page := $section.Pages }}
+            <li class="{{ if eq $page.RelPermalink $.RelPermalink }}active{{ end }}">
+                <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+            </li>
+            {{ end }}
+        </ul>
+    </section>
+    {{ end }}
+
+</aside>

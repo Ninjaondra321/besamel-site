@@ -1,0 +1,57 @@
+{{ $segments := split .RelPermalink "/" }}
+{{ $versionUrl := index $segments 1 }}
+{{ $version := site.GetPage $versionUrl }}
+
+<div class="navbar">
+    <div class="banner warning">
+        <div class="left"></div>
+        <div class="center">
+            <span>Tahle stránka je zatím v development verzi - nemusí fungovat správně</span>
+        </div>
+        <div class="right row"><button class="ghost default">close</button></div>
+    </div>
+
+    <nav>
+        <div class=" left">
+
+            {{/* <a href="{{ $segments 1 }}" class="brand">BESAMEL</a> */}}
+        </div>
+
+        <div class="right">
+            <div class="pc-hidden">
+                <button class="ghost">
+                    ☰ Menu
+                </button>
+            </div>
+            <div class="m-hidden">
+
+
+                <ul class="row">
+
+
+
+                    <li><a href="/{{ index $segments 1 }}">Home</a></li>
+                    {{ range $version.Pages }}
+                    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                    {{ end }}
+
+                </ul>
+
+
+                {{/* <ul class="row">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul> */}}
+            </div>
+        </div>
+    </nav>
+
+    <ul>
+        {{ range .Site.Home.Sections }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+    </ul>
+
+</div>

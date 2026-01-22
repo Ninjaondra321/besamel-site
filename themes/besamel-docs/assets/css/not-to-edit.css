@@ -1,0 +1,346 @@
+/* ============ TYPOGRAPHY =============== */
+/* TODO: Vybrat správný dynamický font */
+h1.dynamic.test-a,
+h1.dynamic-heading.test-a {
+    --font-responsivness: 3vw;
+    font-size: clamp(1em, calc(120% + var(--font-responsivness)), 7rem);
+}
+
+h1.dynamic.test-b,
+h1.dynamic-heading.test-b {
+    --font-responsivness: 3vw;
+    font-size: min(calc((2rem * 1.2) + var(--font-responsivness)), 7rem)
+}
+
+h1.dynamic.test-c,
+h1.dynamic-heading.test-c {
+    --font-responsivness: 3vw;
+    font-size: min(calc((2rem + var(--font-responsivness)) * 1.2), 7rem)
+}
+
+mark {
+    padding: 0 3px;
+    margin: 0 -3px;
+    border-radius: 4px;
+}
+
+.muted {
+    opacity: 0.65;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.txt-heading {
+    margin-top: 0;
+
+    /* TODO: možná to udělat dynamické nebo tak něco? */
+    margin-bottom: 0.5rem;
+}
+
+
+.txt-center {
+    text-align: center;
+    align-content: center;
+}
+
+.txt-right {
+    text-align: right;
+}
+
+.txt-left {
+    text-align: left;
+}
+
+
+/* =========== LAYOUT =========== */
+html,
+body {
+    margin: 0;
+}
+
+.padding-edge {
+    padding-left: var(--padding-from-edge);
+    padding-right: var(--padding-from-edge);
+}
+
+.column {
+    display: flex;
+    flex-direction: column;
+}
+
+.row {
+    display: flex;
+    flex-direction: row;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.space-between {
+    display: flex;
+    justify-content: space-between;
+}
+
+.space-around {
+    display: flex;
+    justify-content: space-around;
+}
+
+.space-evenly {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+
+
+ul.row {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+ul.row li {
+
+    padding: 0 8px;
+}
+
+a.no-underline,
+.no-underline a {
+    text-decoration: none;
+}
+
+.bg-container {
+    position: relative;
+    overflow: hidden;
+}
+
+* {
+    /* Totally necessary - without this somethimes .bg displays incorrectly */
+    transform: translateY(0);
+}
+
+.bg {
+    pointer-events: none;
+    user-select: none;
+
+    position: absolute;
+    z-index: -1;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: cover;
+
+}
+
+
+.bg-container .bg.stretch {
+    object-fit: fill;
+}
+
+.bg-container .bg.to-left {
+    width: auto;
+}
+
+.bg-container .bg.to-right {
+    width: auto;
+    left: unset;
+}
+
+.bg-container .bg.to-top {
+    height: auto;
+}
+
+.bg-container .bg.to-bottom {
+    height: auto;
+    top: unset;
+}
+
+
+/* =========== COMPONENTS =========== */
+
+/* =========== Alerts    =========== */
+.alert {
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+    font-size: 1rem;
+}
+
+
+/* =========== Buttons    =========== */
+
+button,
+input,
+select,
+textarea {
+    font-size: inherit;
+}
+
+.button,
+button,
+input,
+select,
+textarea {
+    text-decoration: none;
+    cursor: pointer;
+    background-color: transparent;
+    /* reset */
+
+    border: none;
+}
+
+input,
+select,
+textarea {
+    border: 1px solid black;
+
+}
+
+.button-group {
+    display: flex;
+    gap: 0;
+}
+
+.button-group button {
+    margin: 0;
+}
+
+.button-group :not(:last-child) {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.button-group :not(:first-child) {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+
+
+
+/* =========== Cards ========== */
+.card,
+.tile {
+    padding: 16px;
+    margin: 12px 0;
+}
+
+.card.layout {
+    padding: 0;
+}
+
+.card.layout>.card-body {
+    padding: 16px;
+}
+
+
+/* =========== Dialogs =========== */
+dialog {
+    padding: 16px;
+    margin: auto;
+
+    /* Somewhy it needs to be doubled */
+    max-width: calc(100vw - (var(--padding-from-edge) * 2 * 2 * 1.5));
+}
+
+
+/* =========== Images =========== */
+
+/* =========== Inputs =========== */
+.input {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+label.error {
+    color: var(--danger-color);
+}
+
+/* ============ Navbar ============ */
+.navbar nav {
+    padding: 0 var(--padding-from-edge);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar nav a {
+    display: flex;
+    align-items: center;
+    margin: 0 8px;
+    height: var(--navbar-height);
+}
+
+.navbar nav a img.logo {
+    height: 75%;
+
+}
+
+.navbar nav.island {
+    padding: 2px 16px;
+    margin: 8px var(--padding-from-edge);
+}
+
+.navbar .banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 var(--padding-from-edge);
+}
+
+
+
+/* =========== Tooltip =========== */
+/* TODO: Implement tooltip */
+
+
+
+/* =========== REACTIVITY =========== */
+
+.hover:hover .hover-hide {
+    display: none;
+}
+
+.hover:not(:hover) .hover-hide {
+    /* TODO: Animation */
+}
+
+
+
+/* =========== RESPONSIVENESS =========== */
+
+.responsive-rotate {
+    display: flex;
+    flex-direction: row;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .m-hidden {
+        display: none;
+    }
+
+    .responsive-rotate {
+        flex-direction: column;
+    }
+
+
+}
+
+@media (min-width: 768px) {
+    .pc-hidden {
+        display: none;
+    }
+}
